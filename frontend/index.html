@@ -1,0 +1,24 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Frontend - Matrix Demo</title></head>
+<body>
+<h1>Matrix Processor Demo</h1>
+<textarea id="matrix" cols=60 rows=6>[[1,2,3],[4,5,6]]</textarea><br/>
+<button id="send">Send to Go API</button>
+<pre id="out"></pre>
+<script>
+document.getElementById('send').addEventListener('click', async ()=>{
+  const txt = document.getElementById('matrix').value
+  let mat = []
+  try { mat = JSON.parse(txt) } catch(e){ alert('Invalid JSON'); return }
+  const res = await fetch('http://localhost:8080/process', {
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({matrix: mat})
+  })
+  const data = await res.json()
+  document.getElementById('out').textContent = JSON.stringify(data, null, 2)
+})
+</script>
+</body>
+</html>
